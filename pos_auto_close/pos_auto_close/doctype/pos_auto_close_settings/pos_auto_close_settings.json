@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "help",
+  "profiles"
+ ],
+ "fields": [
+  {
+   "fieldname": "help",
+   "fieldtype": "HTML",
+   "options": "<p class=\"text-muted\">Open POS sessions for each enabled profile are closed automatically once its cut-off time passes (checked every 5 minutes). Counted amounts are set to the expected amounts.</p>"
+  },
+  {
+   "fieldname": "profiles",
+   "fieldtype": "Table",
+   "label": "POS Profiles",
+   "options": "POS Auto Close Profile"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-02 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "POS Auto Close",
+ "name": "POS Auto Close Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Accounts Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
