@@ -7,7 +7,7 @@ app_license = "mit"
 
 required_apps = ["erpnext"]
 
-# The scheduler ticks roughly every 4 minutes, so a session closes within a few
+# The scheduler ticks roughly every 5 minutes, so a session closes within a few
 # minutes after its cut-off, not on the exact second.
 scheduler_events = {
 	"cron": {

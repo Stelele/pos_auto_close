@@ -15,5 +15,6 @@ permissions:
 jobs:
   review:
     name: ai code review
+    timeout-minutes: 30
     uses: Stelele/ocr-review/.github/workflows/ocr-review.yml@main
     secrets: inherit

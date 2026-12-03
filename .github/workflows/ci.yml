@@ -7,12 +7,15 @@ on:
   pull_request:
 
 concurrency:
-  group: version-16-pos_auto_close-${{ github.event.number }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
     name: Server
