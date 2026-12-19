@@ -149,10 +149,6 @@ class TestCloseDueSessions(IntegrationTestCase):
 
 		can_close.assert_called_once_with(opening)
 		self.assertEqual(frappe.db.get_value("POS Opening Entry", opening, "status"), "Open")
-		self.assertEqual(
-			frappe.db.count("POS Closing Entry", {"pos_opening_entry": opening}), 0
-		)
-		self.assertEqual(
-			frappe.db.count("Error Log", {"reference_name": opening}), 0
-		)
+		self.assertEqual(frappe.db.count("POS Closing Entry", {"pos_opening_entry": opening}), 0)
+		self.assertEqual(frappe.db.count("Error Log", {"reference_name": opening}), 0)
 		self.assertEqual(frappe.db.count("Error Log"), error_logs_before)
