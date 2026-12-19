@@ -27,6 +27,10 @@ def close_due_sessions():
 		)
 
 		for name in open_sessions:
+			if "pos_outbox" in frappe.get_installed_apps() and not frappe.get_attr(
+				"pos_outbox.api.gate.can_close"
+			)(name):
+				continue
 			try:
 				close_session(name)
 				frappe.db.commit()

@@ -132,3 +132,27 @@ class TestCloseDueSessions(IntegrationTestCase):
 		close_due_sessions()
 
 		self.assertEqual(frappe.db.get_value("POS Opening Entry", opening, "status"), "Open")
+
+	def test_skips_session_blocked_by_outbox(self):
+		opening = self.open_session(add_to_date(now_datetime(), hours=-2))
+		self.configure(add_to_date(now_datetime(), hours=-1).strftime("%H:%M:%S"))
+		error_logs_before = frappe.db.count("Error Log")
+
+		with (
+			patch("pos_outbox.api.gate.can_close", return_value=False) as can_close,
+			patch(
+				"erpnext.accounts.doctype.pos_invoice_merge_log.pos_invoice_merge_log.get_all_unconsolidated_invoices",
+				return_value=[],
+			),
+		):
+			close_due_sessions()
+
+		can_close.assert_called_once_with(opening)
+		self.assertEqual(frappe.db.get_value("POS Opening Entry", opening, "status"), "Open")
+		self.assertEqual(
+			frappe.db.count("POS Closing Entry", {"pos_opening_entry": opening}), 0
+		)
+		self.assertEqual(
+			frappe.db.count("Error Log", {"reference_name": opening}), 0
+		)
+		self.assertEqual(frappe.db.count("Error Log"), error_logs_before)
